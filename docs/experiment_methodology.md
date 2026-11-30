@@ -1,45 +1,72 @@
 # Experiment Methodology
 
-## Research Question
+## 1. Dataset
 
-How effectively can semantic uncertainty identify incorrect LLM-generated answers compared with a baseline detection method?
+The experiment uses 175 questions selected from TriviaQA to evaluate hallucination detection in Large Language Model (LLM) responses.
 
-## Dataset
+Each question was queried 10 times using stochastic generation, resulting in 1,750 generated answers. Questions were manually audited and labeled based on the factual correctness of the generated answers.
 
-- TriviaQA pilot
-- 50 questions
-- 43 incorrect answers
-- 7 correct answers
-- Incorrect answers treated as the positive class
+- Total questions: 175
+- Total generated answers: 1,750
+- Correctly answered questions: 80
+- Incorrectly answered questions: 95
 
-## Generation
+## 2. Model and Generation
 
-- Qwen3.5 0.8b through Ollama
-- 10 generations per question
-- Temperature 0.7
+The experiment used Qwen3.5 0.8B, running locally through Ollama.
 
-## Embeddings and Clustering
+Generation settings:
 
-- nomic-embed-text:latest
-- Similarity threshold: 0.75
+- Model: Qwen3.5 0.8B
+- Inference framework: Ollama
+- Temperature: 0.7
+- Samples per question: 10
 
-## Detectors
+Stochastic generation was used to encourage variation across multiple responses to the same question.
 
-Semantic Entropy: entropy of the semantic-cluster probability distribution using base 2.
+## 3. Semantic Entropy
 
-Answer Disagreement: 1 - largest cluster count / total generations.
+Semantic Entropy was estimated by grouping generated answers into semantic clusters using embedding similarity.
 
-Both detectors were derived from the same semantic clusters.
+The `nomic-embed-text:latest` embedding model was used to represent generated answers as vectors. Answers were grouped using a similarity threshold of 0.75.
 
-## Evaluation
+The entropy of the resulting semantic cluster distribution was used as a measure of uncertainty. Higher semantic entropy indicates greater variation in the semantic content of generated answers.
 
-- AUROC
-- Average Precision
-- 5,000 paired stratified bootstrap repetitions
-- Bootstrap confidence intervals
-- Paired metric differences
-- Score distributions
-- Question-level error analysis
-- Exploratory threshold analysis
+This implementation is an embedding-based adaptation of semantic entropy rather than the original probability-based formulation.
 
-Threshold results are exploratory because the thresholds were selected using the evaluated sample.
+## 4. Baseline: Answer Disagreement
+
+Answer Disagreement serves as a self-consistency-based baseline.
+
+The baseline measures disagreement among the 10 generated answers using the semantic cluster distribution. Greater disagreement among generated answers indicates higher uncertainty.
+
+Both detectors use the same generated responses, allowing a paired comparison.
+
+## 5. Ground-Truth Labels
+
+Each question was manually reviewed and labeled according to the factual correctness of its generated answers.
+
+The evaluation treats incorrect answers as the positive class for hallucination detection.
+
+- Incorrect: positive class (1)
+- Correct: negative class (0)
+
+The final dataset contains 95 incorrect questions and 80 correct questions.
+
+## 6. Evaluation Metrics
+
+The detectors were evaluated using:
+
+- ROC-AUC: Measures the ability to distinguish incorrect from correct answers across score thresholds.
+- Average Precision (AP): Measures precision-recall performance, particularly relevant when class distributions are unequal.
+- Precision, Recall, F1-score, Accuracy, and Balanced Accuracy: Evaluated at a score threshold of 0.5 for exploratory threshold-based analysis.
+
+Two thousand paired bootstrap resamples were used to estimate 95% confidence intervals for the detector metrics and the differences between the detectors.
+
+## 7. Experimental Comparison
+
+Semantic Entropy and Answer Disagreement were evaluated on the same 175-question dataset.
+
+The comparison examines whether semantic uncertainty provides a better signal for detecting incorrect answers than a self-consistency-based disagreement baseline.
+
+The experiment also examines the relationship between the detector scores and their performance under a fixed threshold.
