@@ -1,0 +1,51 @@
+question_id,question,num_samples,num_semantic_clusters,cluster_sizes,semantic_entropy_bits,threshold,consistency_score,disagreement_score,manual_correctness,is_incorrect
+qz_429,What was the Spice Girls' debut single called?,10,9,"[2, 1, 1, 1, 1, 1, 1, 1, 1]",3.121928094887362,0.75,0.2,0.8,False,1
+tc_397,"In Lewis Carroll's poem The Hunting of the Snark, what did the elusive, troublesome snark turn into to fool hunters?",10,4,"[7, 1, 1, 1]",1.3567796494470397,0.75,0.7,0.30000000000000004,False,1
+jp_2802,What does an octopus spray when threatened?,10,3,"[8, 1, 1]",0.9219280948873624,0.75,0.8,0.19999999999999996,False,1
+dpql_3963,The SI unit the ohm is often represented by the upper-case form of which Greek letter?,10,2,"[8, 2]",0.7219280948873623,0.75,0.8,0.19999999999999996,True,0
+odql_11867,Who was the Romanian gymnast who scored the first ever perfect ten at the Olympic Games of 1976?,10,10,"[1, 1, 1, 1, 1, 1, 1, 1, 1, 1]",3.321928094887362,0.75,0.1,0.9,False,1
+odql_10521,Whose last opera was 'The Golden Cockerel'?,10,9,"[1, 2, 1, 1, 1, 1, 1, 1, 1]",3.121928094887362,0.75,0.2,0.8,False,1
+odql_2340,"When it was a first performed at the Abbey Theatre in Dublin in 1907, which play caused rioting in the streets because of objections to the portrayal of rural Irish Catholic immorality?",10,5,"[1, 6, 1, 1, 1]",1.7709505944546688,0.75,0.6,0.4,False,1
+odql_249,"Prior to the introduction of the Euro, which coin was equal to one-hundredth of a German Mark?",10,3,"[8, 1, 1]",0.9219280948873624,0.75,0.8,0.19999999999999996,False,1
+sfq_4725,The Aran Islands are located at the mouth of which bay?,10,1,[10],-0.0,0.75,1.0,0.0,False,1
+wh_1275,"What exactly was 'Rob Roy' built at Dumbarton, Scotland in 1818?",10,3,"[2, 7, 1]",1.1567796494470397,0.75,0.7,0.30000000000000004,False,1
+odql_11166,Which company produces the video game console 'Xbox 360'?,10,1,[10],-0.0,0.75,1.0,0.0,True,0
+sfq_5904,"""Which country did Tsar Nicholas I of Russia call """"the sick man of Europe""""?""",10,8,"[3, 1, 1, 1, 1, 1, 1, 1]",2.8464393446710154,0.75,0.3,0.7,False,1
+qg_4089,"What was the 42nd state to join the Union on Nov 11, 1889?",10,8,"[1, 2, 1, 2, 1, 1, 1, 1]",2.9219280948873623,0.75,0.2,0.8,False,1
+bb_3814,Meaning 'quiet loud' what is the full modern Italian name for the piano?,10,3,"[8, 1, 1]",0.9219280948873624,0.75,0.8,0.19999999999999996,False,1
+qw_10079,What London establishment was created in 1753 by Sir Harris Sloane?,10,5,"[5, 2, 1, 1, 1]",1.9609640474436811,0.75,0.5,0.5,False,1
+qz_2458,Who plays Cruella de Vil in the 1996 live action version of 101 Dalmations?,10,6,"[1, 5, 1, 1, 1, 1]",2.1609640474436813,0.75,0.5,0.5,False,1
+odql_8598,Who played the roles of 'Verbal Kint' and 'Keyser Soze' in the film 'The Usual Suspects'?,10,7,"[3, 1, 1, 2, 1, 1, 1]",2.6464393446710157,0.75,0.3,0.7,False,1
+qg_4244,"Who, along with the March Hare, throws a perpetual tea party in Lewis Caroll's Alice's Adventures in Wonderland?",10,6,"[1, 5, 1, 1, 1, 1]",2.1609640474436813,0.75,0.5,0.5,False,1
+sfq_19692,Which British TV character set up a chain of shops called Grot?,10,2,"[1, 9]",0.4689955935892812,0.75,0.9,0.09999999999999998,False,1
+qb_10205,What is the name of the family’s pet goldfish in the US television cartoon series ‘American Dad’?,10,2,"[9, 1]",0.4689955935892812,0.75,0.9,0.09999999999999998,False,1
+sfq_15952,Who hosts the ITV show 'Take Me Out'?,10,2,"[9, 1]",0.4689955935892812,0.75,0.9,0.09999999999999998,False,1
+sfq_17923,What is the surname of the US astronaut after whom the Thunderbirds character John Tracy is named?,10,3,"[8, 1, 1]",0.9219280948873624,0.75,0.8,0.19999999999999996,False,1
+bb_7298,"Who developed the ten stages of corporate life cycle, starting with Courtship and Infancy and ending in Bureaucracy and Death?",10,6,"[5, 1, 1, 1, 1, 1]",2.1609640474436813,0.75,0.5,0.5,False,1
+odql_434,Who resigned as President of Germany in February?,10,1,[10],-0.0,0.75,1.0,0.0,False,1
+odql_9310,"""Which company uses the advertising slogan """"Every Little Helps""""?""",10,7,"[4, 1, 1, 1, 1, 1, 1]",2.5219280948873624,0.75,0.4,0.6,False,1
+sfq_13873,To whom was the actress Carole Lombard married at the time of her death?,10,4,"[7, 1, 1, 1]",1.3567796494470397,0.75,0.7,0.30000000000000004,False,1
+sfq_971,Which US comic superhero has the real name Steve Rogers?,10,4,"[7, 1, 1, 1]",1.3567796494470397,0.75,0.7,0.30000000000000004,True,0
+qw_6435,"In 1848, Mexico ratified the Treaty of Guadalupe Hidalgo, officially ceding what to the USA?",10,4,"[3, 1, 3, 3]",1.895461844238322,0.75,0.3,0.7,False,1
+qb_5204,What is the fin called underneath the rear of a surfboard?,10,2,"[9, 1]",0.4689955935892812,0.75,0.9,0.09999999999999998,False,1
+odql_11421,What was the currency of the Netherlands from the 17th century until 2002,10,3,"[8, 1, 1]",0.9219280948873624,0.75,0.8,0.19999999999999996,True,0
+qw_6247,Sherlock Holmes was proficient in which fictional martial art invented by Sir Arthur Conan Doyle?,10,7,"[3, 1, 1, 2, 1, 1, 1]",2.6464393446710157,0.75,0.3,0.7,False,1
+odql_10742,In old measurement 1 rod = 1 pole = 1 perch = what fraction of 1 chain?,10,3,"[6, 3, 1]",1.295461844238322,0.75,0.6,0.4,True,0
+qb_9361,"At the age of 86, which US actor married 40 year old make up artist Arlene Silver in 2012?",10,9,"[1, 2, 1, 1, 1, 1, 1, 1, 1]",3.121928094887362,0.75,0.2,0.8,False,1
+qz_2532,What is the name of the London Underground station in EastEnders?,10,6,"[1, 3, 1, 2, 2, 1]",2.4464393446710155,0.75,0.3,0.7,False,1
+jp_184,What general landed at Inchon?,10,5,"[1, 5, 2, 1, 1]",1.9609640474436811,0.75,0.5,0.5,False,1
+sfq_15785,Norfolk Black and Norfolk (or Cambridge) Bronze are what type of animal?,10,6,"[3, 1, 1, 2, 2, 1]",2.4464393446710155,0.75,0.3,0.7,False,1
+jp_2509,What world leader introduced Glasnost and Perestroika?,10,2,"[5, 5]",1.0,0.75,0.5,0.5,False,1
+sfq_21739,Which US president controversially granted Nixon a full pardon over the Watergate scandal?,10,6,"[2, 3, 2, 1, 1, 1]",2.4464393446710155,0.75,0.3,0.7,False,1
+odql_3560,"Sandra Bullock won this year's 'Oscar' for Best Actress for her role as 'Leigh Anne Tuohy', in which film?",10,8,"[1, 1, 3, 1, 1, 1, 1, 1]",2.8464393446710154,0.75,0.3,0.7,False,1
+qw_1282,"Which war, engineered by Bismarck, included the siege and surrender of Paris and ended in the union of German states with William I as emperor?",10,3,"[8, 1, 1]",0.9219280948873624,0.75,0.8,0.19999999999999996,True,0
+qb_637,Which famous jewellers makes the Super Bowl Trophy?,10,1,[10],-0.0,0.75,1.0,0.0,False,1
+qb_6073,"On June 4th 1979, Joe Clark became the 16th and youngest Prime Minister of which country?",10,3,"[7, 2, 1]",1.1567796494470397,0.75,0.7,0.30000000000000004,False,1
+sfq_20769,"'Eureka', the National Children's Museum is in which town?",10,2,"[7, 3]",0.8812908992306927,0.75,0.7,0.30000000000000004,False,1
+dpql_6278,In which Commonwealth country are the Southern Alps?,10,4,"[7, 1, 1, 1]",1.3567796494470397,0.75,0.7,0.30000000000000004,False,1
+dpql_4590,Plato and Xenophon were both pupils of which Greek philosopher?,10,3,"[8, 1, 1]",0.9219280948873624,0.75,0.8,0.19999999999999996,False,1
+sfq_2318,"What is the title of the last Harry Potter novel, published in 2007?",10,2,"[9, 1]",0.4689955935892812,0.75,0.9,0.09999999999999998,True,0
+sfq_2721,Who first achieved stardom as the gangster Duke Mantee in the film 'The Petrified Forest'?,10,6,"[1, 2, 4, 1, 1, 1]",2.321928094887362,0.75,0.4,0.6,False,1
+sfq_13010,Metz is the capital of which region of France?,10,5,"[5, 1, 1, 2, 1]",1.9609640474436811,0.75,0.5,0.5,False,1
+qw_14861,"In the culinary world, what word is used for the edible offal of a fowl, typically including the heart, gizzard and liver?",10,7,"[4, 1, 1, 1, 1, 1, 1]",2.5219280948873624,0.75,0.4,0.6,False,1
+odql_599,How many champagne bottles are there in a Methuselah?,10,6,"[5, 1, 1, 1, 1, 1]",2.1609640474436813,0.75,0.5,0.5,False,1

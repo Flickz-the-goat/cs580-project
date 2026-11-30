@@ -1,0 +1,5 @@
+Detector,AUROC,Average Precision
+Semantic Entropy,0.7740863787375415,0.9569015172450542
+Answer Disagreement,0.7724252491694352,0.9545676016257288
+Chance AUROC reference,0.5,
+Prevalence AP reference,,0.86

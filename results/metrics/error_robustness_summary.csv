@@ -1,0 +1,2 @@
+questions,incorrect_answers,correct_answers,incorrect_prevalence,detector_score_spearman_correlation,note
+50,43,7,0.86,0.9687584150386729,Best thresholds are exploratory and selected on the same small dataset. They are not independent estimates of future performance.

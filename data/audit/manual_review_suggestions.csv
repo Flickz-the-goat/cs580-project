@@ -1,0 +1,51 @@
+row_index,suggested_manual_correctness,suggested_review_notes
+0,False,Incorrect: the debut single was Wannabe.
+1,False,Incorrect: the answer is not fox; needs verification of the poem's wording.
+2,False,Incorrect: an octopus typically releases ink.
+3,True,Correct: ohm is represented by the Greek capital omega (Ω).
+4,False,Incorrect: Nadia Comăneci scored the first Olympic perfect 10.
+5,False,Incorrect: Nikolai Rimsky-Korsakov's last opera was The Golden Cockerel.
+6,False,Incorrect: the play was The Playboy of the Western World.
+7,False,Incorrect: the coin was the pfennig.
+8,False,Incorrect: the bay is Galway Bay.
+9,False,Likely incorrect; answer needs verification against a reliable historical source.
+10,True,Correct: Xbox 360 is produced by Microsoft.
+11,False,"Incorrect: Nicholas I referred to the Ottoman Empire, not the United Kingdom."
+12,True,"Correct: Washington became the 42nd state on November 11, 1889."
+13,False,"Incorrect: the term is pianoforte (or fortepiano), not Piano di Chitarra."
+14,False,Incorrect: the British Museum was founded in 1753 by Sir Hans Sloane's collection.
+15,False,Incorrect: Glenn Close played Cruella de Vil in the 1996 film.
+16,False,Incorrect: Kevin Spacey played Verbal Kint/Keyser Söze.
+17,False,Incorrect: the Mad Hatter and March Hare have the tea party.
+18,False,Likely incorrect; needs verification of the specific TV character and shop name.
+19,False,Incorrect: the pet goldfish is Klaus.
+20,False,Incorrect: Paddy McGuinness hosted Take Me Out.
+21,False,Likely incorrect; John Tracy is named after a real astronaut; verify the specific surname.
+22,False,Incorrect: the corporate lifecycle model is associated with Ichak Adizes.
+23,False,Incorrect: Christian Wulff resigned as German president in February 2012.
+24,False,Incorrect: Tesco uses the slogan Every Little Helps.
+25,False,Incorrect: Carole Lombard was married to Clark Gable.
+26,True,Correct: Steve Rogers is Captain America.
+27,False,"Incomplete/incorrect: the treaty ceded extensive territory, not only California and part of New Mexico as stated; it also incorrectly refers to Spain."
+28,False,"Incorrect: the fin is a surfboard fin, not the tail."
+29,True,Correct: the Dutch guilder was the Netherlands' currency before the euro.
+30,False,Incorrect: the martial art is called Baritsu/Bartitsu.
+31,True,Correct: one rod is one-quarter of a chain.
+32,False,Incorrect: Dick Van Dyke married Arlene Silver in 2012.
+33,False,Incorrect: the fictional EastEnders station is Walford station.
+34,False,Incorrect: General Douglas MacArthur led the Inchon landing.
+35,False,Incorrect: Norfolk Black and Norfolk Bronze are turkey breeds.
+36,False,Incorrect: Mikhail Gorbachev introduced Glasnost and Perestroika.
+37,False,Incorrect: Gerald Ford pardoned Richard Nixon.
+38,False,Incorrect: Sandra Bullock won for The Blind Side.
+39,True,Correct: the Franco-Prussian War.
+40,False,Incorrect: Tiffany & Co. makes the Super Bowl trophy.
+41,False,Incorrect: Canada.
+42,False,"Incorrect: Eureka is in Halifax, England."
+43,False,Incorrect: the Southern Alps are in New Zealand.
+44,True,Correct: both Plato and Xenophon studied under Socrates.
+45,True,Correct: Harry Potter and the Deathly Hallows.
+46,False,Incorrect: Humphrey Bogart first achieved stardom as Duke Mantee.
+47,False,Incorrect: Metz is the capital of Lorraine.
+48,False,Incorrect: the term is giblets.
+49,False,Incorrect: a Champagne Methuselah is 6 litres (eight standard 750 mL bottles).

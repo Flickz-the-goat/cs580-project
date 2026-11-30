@@ -1,0 +1,11 @@
+Metric,Value
+questions,50.0
+incorrect_answers,43.0
+correct_answers,7.0
+AUROC,0.7724252491694352
+Average_Precision,0.9545676016257287
+Threshold,0.5
+Accuracy,0.62
+Precision,1.0
+Recall,0.5581395348837209
+F1,0.7164179104477612
