@@ -8,12 +8,12 @@ A study evaluating whether semantic uncertainty and answer disagreement can iden
 
 ## Overview
 
-Large Language Models can produce plausible-sounding but factually incorrect answers, commonly referred to as hallucinations. This project investigates whether the uncertainty across multiple generated answers can help detect incorrect responses.
+Large Language Models (LLMs) can produce plausible-sounding but factually incorrect answers, commonly referred to as hallucinations. This project investigates whether uncertainty across multiple generated answers can help detect incorrect responses.
 
 We compare two detection approaches:
 
 - **Semantic Entropy:** Measures uncertainty by grouping semantically similar generated answers into clusters and calculating entropy over the resulting cluster distribution.
-- **Answer Disagreement:** A self-consistency-based baseline that measures the proportion of generated answers that differ from the most frequent answer.
+- **Answer Disagreement:** A self-consistency-based baseline that measures the proportion of generated answers that differ from the most frequent answer group.
 
 Both approaches are evaluated against manually verified correctness labels.
 
@@ -48,13 +48,13 @@ This implementation is an embedding-based adaptation of semantic entropy rather 
 
 ### 3. Answer Disagreement
 
-Answer Disagreement serves as a self-consistency baseline. It measures the proportion of generated answers that do not belong to the most frequent answer group.
+Answer Disagreement serves as a self-consistency baseline. It measures the proportion of generated answers that do not belong to the most frequent semantic answer group.
 
 Higher disagreement indicates lower consistency among the generated answers.
 
 ### 4. Evaluation
 
-The detector scores were evaluated against manually verified correctness labels. The incorrect-answer class was treated as the positive class.
+Detector scores were evaluated against manually verified correctness labels. Incorrect answers were treated as the positive class.
 
 We used:
 
@@ -90,7 +90,7 @@ Confidence intervals were estimated using 2,000 paired bootstrap resamples.
 | AUROC | −0.0047 – 0.0339 |
 | Average Precision | 0.0033 – 0.0519 |
 
-The paired bootstrap intervals suggest that the performance differences between the two detectors are relatively small. The results provide evidence of a modest performance advantage for Semantic Entropy in this experiment, but do not establish a definitive superiority of the method.
+The paired bootstrap intervals suggest that the performance differences between the two detectors are relatively small. The results indicate a modest performance advantage for Semantic Entropy in this experiment, but do not establish a definitive superiority of the method.
 
 ## Repository Structure
 
@@ -103,8 +103,7 @@ cs580-project/
 ├── docs/
 │   ├── experiment_methodology.md
 │   ├── final_report.md
-│   ├── setup.md
-│   └── submission_checklist.md
+│   └── setup.md
 ├── results/
 │   ├── metrics/
 │   └── plots/
@@ -123,11 +122,10 @@ cs580-project/
 - [Experimental Methodology](docs/experiment_methodology.md)
 - [Final Report](docs/final_report.md)
 - [Setup Guide](docs/setup.md)
-- [Submission Checklist](docs/submission_checklist.md)
 
 ## Reproducibility
 
-The repository contains the experiment scripts, generated datasets, manually verified audit data, evaluation metrics, analysis outputs, and plots used throughout the project.
+The repository contains experiment scripts, generated datasets, manually verified audit data, evaluation metrics, analysis outputs, and plots used throughout the project.
 
 The setup guide provides instructions for configuring the environment and running the experiment components.
 
