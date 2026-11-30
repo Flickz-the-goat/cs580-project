@@ -143,8 +143,8 @@ The difference between the two detectors was evaluated using paired bootstrap re
 
 | Metric | Difference (SE − AD) | 95% Confidence Interval |
 |---|---:|---|
-| AUROC | -0.0047 to 0.0339 | [-0.0047, 0.0339] |
-| AP | 0.0033 to 0.0519 | [0.0033, 0.0519] |
+| AUROC | 0.0148 | [-0.0047, 0.0339] |
+| AP | 0.0266 | [0.0033, 0.0519] |
 
 The paired AUROC difference interval includes zero, so the experiment does not establish a clear improvement in AUROC for Semantic Entropy over Answer Disagreement.
 
