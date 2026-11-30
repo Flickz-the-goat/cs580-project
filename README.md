@@ -96,26 +96,71 @@ The paired bootstrap intervals suggest that the performance differences between 
 
 ```text
 cs580-project/
+├── README.md
+├── requirements.txt
+├── main.py
+├── generate.py
+├── data.py
+├── answer.json
+│
 ├── data/
 │   ├── raw/
+│   │   ├── answer.json
+│   │   ├── answer_stochastic.json
+│   │   ├── expansion_candidates.json
+│   │   └── expansion_primary_answers.json
 │   ├── processed/
+│   │   ├── expansion_sampled_answers.json
+│   │   ├── expansion_detector_scores.csv
+│   │   └── semantic_entropy_results.csv
 │   └── audit/
+│       ├── expansion_manually_verified.csv
+│       ├── independent_validation_completed.xlsx
+│       └── audit datasets and review files
+│
 ├── docs/
-│   ├── experiment_methodology.md
 │   ├── final_report.md
+│   ├── experiment_methodology.md
 │   └── setup.md
-├── results/
-│   ├── metrics/
-│   └── plots/
-├── scripts/
+│
 ├── src/
-│   ├── audit/
+│   ├── generation/
+│   │   ├── generate.py
+│   │   ├── sample_stochastic.py
+│   │   └── sample_expansion.py
 │   ├── entropy/
+│   │   ├── calculate_semantic_entropy.py
+│   │   ├── calculate_raw_entropy.py
+│   │   └── entropy analysis scripts
 │   ├── evaluation/
-│   └── generation/
-├── requirements.txt
-└── README.md
+│   │   ├── compare_detectors.py
+│   │   ├── evaluate.py
+│   │   └── evaluation scripts
+│   └── audit/
+│       └── manual and automated audit scripts
+│
+├── scripts/
+│   ├── generate_expansion_primary.py
+│   ├── final_manually_verified_analysis.py
+│   ├── final_project_summary.py
+│   ├── bootstrap_manually_verified.py
+│   └── supporting analysis scripts
+│
+└── results/
+    ├── metrics/
+    │   └── expansion_manually_verified/
+    │       ├── manually_verified_dataset.csv
+    │       ├── performance_metrics.csv
+    │       ├── bootstrap_confidence_intervals.csv
+    │       ├── threshold_metrics.csv
+    │       ├── roc_pr_curve_data.csv
+    │       └── CS580_manually_verified_final_analysis.xlsx
+    └── plots/
+        ├── detector_comparison_roc.png
+        ├── detector_comparison_pr.png
+        └── comparison and analysis plots
 ```
+
 
 ## Project Documentation
 
