@@ -1,90 +1,147 @@
-# Experiment Methodology
+# Experimental Methodology
 
-## 1. Dataset
+## 1. Overview
 
-The experiment uses 175 questions selected from TriviaQA to evaluate hallucination detection in Large Language Model (LLM) responses.
+This project investigates how effectively semantic uncertainty and answer-level disagreement can detect incorrect Large Language Model (LLM) answers. We also evaluate a SelfCheck NLI-based adaptation as an additional detection approach.
 
-Each question was queried 10 times using stochastic generation, resulting in 1,750 generated answers. Question-level factual correctness labels were manually verified and used as ground truth for detector evaluation.
+Our research question is:
 
-- Total questions: 175
-- Total generated answers: 1,750
-- Correctly labeled questions: 80
-- Incorrectly labeled questions: 95
+> How effectively can semantic uncertainty identify incorrect LLM-generated answers compared with baseline detection methods?
 
-## 2. Model and Generation
+We evaluate three approaches:
 
-The experiment used Qwen3.5 0.8B, running locally through Ollama.
+1. **Semantic Entropy** — an embedding-based approach that groups semantically similar sampled answers and measures uncertainty across clusters.
+2. **Answer Disagreement** — a baseline that measures the degree of variation among generated answers.
+3. **SelfCheck NLI Adaptation** — a contradiction-based detector that uses Natural Language Inference (NLI) to compare sampled answers against an evaluated answer.
 
-Generation settings:
+## 2. Dataset
 
-- Model: Qwen3.5 0.8B
-- Inference framework: Ollama
-- Temperature: 0.7
-- Samples per question: 10
+We use a subset of 175 questions from TriviaQA for evaluation. Each question is provided to a locally running LLM, which generates multiple answers under stochastic sampling.
 
-Stochastic generation was used to encourage variation across multiple responses to the same question.
+The dataset contains both correct and incorrect generated answers. Each evaluated question is manually audited, and the answer-level correctness labels are used as ground truth for detector evaluation.
 
-## 3. Semantic Entropy
+| Dataset characteristic | Value |
+|---|---|
+| Dataset | TriviaQA |
+| Questions | 175 |
+| Samples per question | 10 |
+| Total generated answers | 1,750 |
+| Correct answers | 80 |
+| Incorrect answers | 95 |
 
-Semantic Entropy was estimated by grouping generated answers into semantic clusters using embedding similarity.
+Incorrect answers are treated as the positive class for classification and evaluation.
 
-The `nomic-embed-text:latest` embedding model was used to represent generated answers as vectors. Answers were grouped using a similarity threshold of 0.75.
+## 3. Answer Generation
 
-The entropy of the resulting semantic cluster distribution was calculated using Shannon entropy:
+We use Qwen3.5 0.8B running locally through Ollama to generate answers.
 
-\[
-H=-\sum_{i=1}^{k}p_i\log_2(p_i)
-\]
+| Parameter | Value |
+|---|---|
+| Model | Qwen3.5 0.8B |
+| Inference framework | Ollama |
+| Temperature | 0.7 |
+| Samples per question | 10 |
 
-where \(p_i\) represents the proportion of generated answers belonging to semantic cluster \(i\), and \(k\) is the number of semantic clusters.
+Multiple answers are generated for each question using stochastic sampling. Sampling enables us to observe variation in the model's responses and provides the data required for uncertainty and disagreement-based detection.
 
-Higher semantic entropy indicates greater variation in the distribution of semantically distinct answers.
+## 4. Semantic Entropy
 
-This implementation is an embedding-based adaptation of semantic entropy rather than the original probability-based formulation.
+Semantic Entropy is implemented as an embedding-based adaptation of the semantic uncertainty framework.
 
-## 4. Baseline: Answer Disagreement
+### 4.1 Embedding generation
 
-Answer Disagreement serves as a self-consistency-based baseline calculated from the same semantic clusters.
+We use the `nomic-embed-text` embedding model to represent generated answers in embedding space.
 
-The disagreement score is defined as:
+### 4.2 Semantic clustering
 
-\[
-D=1-\frac{n_{\text{largest}}}{N}
-\]
+Generated answers for each question are grouped into semantic clusters using embedding similarity and a similarity threshold of 0.75.
 
-where \(n_{\text{largest}}\) is the number of answers in the largest semantic cluster and \(N\) is the total number of generated answers.
+Answers that are sufficiently similar are grouped together, allowing semantically equivalent responses to be treated as the same answer category rather than as distinct answers based solely on wording.
 
-The score measures the proportion of answers that do not belong to the largest cluster. Higher disagreement indicates that fewer answers agree with the dominant semantic cluster.
+### 4.3 Entropy calculation
 
-Both detectors use the same generated responses and semantic clusters, allowing a paired comparison.
+The frequency of each semantic cluster is used to calculate entropy across the cluster distribution.
 
-## 5. Ground-Truth Labels
+The resulting semantic entropy score represents the degree of variation across semantically distinct answers. Higher semantic entropy indicates greater uncertainty or variation in the model's responses.
 
-Each question was manually reviewed and assigned a factual correctness label. These question-level labels were used as ground truth for detector evaluation.
+This implementation is an embedding-based clustering adaptation and is not a reproduction of the original likelihood-based Semantic Entropy method.
 
-The evaluation treats incorrect answers as the positive class for hallucination detection.
+## 5. Answer Disagreement
 
-- Incorrect: positive class (1)
-- Correct: negative class (0)
+Answer Disagreement is used as a baseline detection method.
 
-The final dataset contains 95 incorrect questions and 80 correct questions.
+It measures the degree of variation among the model's sampled answers for a question. The baseline provides a comparison for evaluating whether semantic clustering provides an advantage over a more straightforward disagreement-based approach.
 
-## 6. Evaluation Metrics
+The disagreement scores are evaluated against the same manually audited correctness labels as Semantic Entropy.
 
-The detectors were evaluated using:
+## 6. SelfCheck NLI Adaptation
 
-- ROC-AUC: Measures the ability to distinguish incorrect from correct answers across score thresholds.
-- Average Precision (AP): Summarizes precision-recall performance across thresholds.
-- Precision, Recall, F1-score, Accuracy, and Balanced Accuracy: Evaluated at a fixed score threshold of 0.5 for exploratory threshold-based analysis.
+We implement an additional contradiction-based detector inspired by the SelfCheckGPT framework.
 
-Two thousand bootstrap iterations were used to estimate 95% percentile confidence intervals for the detector metrics and the paired differences between the detectors. Each bootstrap iteration sampled questions with replacement, using the same sampled question indices for both detectors. Resamples containing only one class were excluded from metric calculations.
+### 6.1 NLI model
 
-The bootstrap procedure used a random seed of 42.
+The detector uses the `potsawee/deberta-v3-large-mnli` model to evaluate Natural Language Inference relationships.
 
-## 7. Experimental Comparison
+### 6.2 Detection procedure
 
-Semantic Entropy and Answer Disagreement were evaluated on the same 175-question dataset.
+For an evaluated answer, the other sampled answers associated with the same question are used as premises, while the evaluated answer is treated as the hypothesis.
 
-The comparison examines whether semantic uncertainty provides a better signal for detecting incorrect answers than a self-consistency-based disagreement baseline.
+The NLI model estimates contradiction between the sampled answers and the evaluated answer. The contradiction scores are aggregated to produce a detector score.
 
-The experiment also examines the relationship between detector scores and their performance under a fixed threshold.
+Higher aggregated contradiction scores indicate greater potential inconsistency with the other sampled responses.
+
+### 6.3 Scope
+
+This method is an adaptation of the SelfCheckGPT concept using NLI-based contradiction scoring. It is not a complete reproduction of the original SelfCheckGPT system.
+
+The evaluation is conducted locally using CPU inference.
+
+## 7. Ground Truth and Evaluation
+
+Generated answers are manually audited and assigned correctness labels.
+
+| Label | Definition |
+|---|---|
+| Correct | The generated answer is factually correct |
+| Incorrect | The generated answer is factually incorrect |
+
+Incorrect answers are designated as the positive class.
+
+The detector scores are evaluated using:
+
+- **AUROC (Area Under the Receiver Operating Characteristic Curve):** Measures the ability to distinguish incorrect answers from correct answers across score thresholds.
+- **Average Precision (AP):** Summarizes precision-recall performance, particularly useful when the class distribution is imbalanced.
+
+All three detectors are evaluated against the same audited labels.
+
+## 8. Results
+
+The evaluation produced the following results:
+
+| Detector | AUROC | Average Precision |
+|---|---:|---:|
+| Semantic Entropy | 0.6907 | 0.7223 |
+| Answer Disagreement | 0.6759 | 0.6957 |
+| SelfCheck NLI Adaptation | 0.8621 | 0.8721 |
+
+The SelfCheck NLI adaptation achieved the strongest performance among the three evaluated approaches on this dataset.
+
+Semantic Entropy performed slightly better than Answer Disagreement, indicating that semantic clustering may capture useful uncertainty information beyond the baseline disagreement measure.
+
+## 9. Limitations
+
+- The evaluation uses a subset of 175 TriviaQA questions and may not generalize to other datasets, domains, or models.
+- Correctness labels were manually audited, and manual evaluation may introduce judgment-related limitations.
+- Semantic Entropy is implemented as an embedding-based clustering adaptation rather than the original likelihood-based method.
+- Answer Disagreement provides a baseline but may not capture the semantic nature of differences between answers.
+- The SelfCheck NLI method is an adaptation rather than a full reproduction of SelfCheckGPT.
+- All three methods are evaluated using answers generated by the same model, which limits conclusions about cross-model generalization.
+- The results represent a specific experimental configuration, including the model, sampling temperature, number of samples, embedding model, and similarity threshold.
+
+## 10. Conclusion
+
+This experiment compares semantic uncertainty, answer disagreement, and an NLI-based contradiction detection adaptation for identifying incorrect LLM-generated answers.
+
+Semantic Entropy outperformed Answer Disagreement in the evaluated subset, while the SelfCheck NLI adaptation achieved the strongest AUROC and Average Precision.
+
+These findings suggest that disagreement among sampled answers and semantic uncertainty can provide useful signals for hallucination detection, while contradiction-based approaches may offer additional detection capabilities. Further evaluation across larger datasets, different LLMs, and additional hallucination detection approaches is necessary to assess generalizability.
