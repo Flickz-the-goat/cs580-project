@@ -1,0 +1,18 @@
+{
+    "method": "SelfCheckGPT_NLI_adaptation",
+    "model": "potsawee/deberta-v3-large-mnli",
+    "dataset": "TriviaQA_expanded_175",
+    "num_questions": 175,
+    "num_samples_per_question": 10,
+    "num_nli_pairs": 1750,
+    "positive_class": "incorrect",
+    "score_definition": "Mean contradiction probability across 10 sampled answers; contradiction and entailment probabilities normalized with neutral excluded.",
+    "threshold": 0.5,
+    "AUROC": 0.8621052631578947,
+    "Average_Precision": 0.8720781207012639,
+    "Accuracy": 0.7771428571428571,
+    "Precision": 0.7641509433962265,
+    "Recall": 0.8526315789473684,
+    "F1": 0.8059701492537313,
+    "device": "cpu"
+}

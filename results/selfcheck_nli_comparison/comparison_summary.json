@@ -1,0 +1,76 @@
+{
+    "dataset": "TriviaQA_expanded_175",
+    "num_questions": 175,
+    "num_incorrect": 95,
+    "num_correct": 80,
+    "positive_class": "incorrect",
+    "bootstrap_replicates_requested": 5000,
+    "random_seed": 42,
+    "detectors": [
+        {
+            "Detector": "Semantic Entropy",
+            "AUROC": 0.690657894736842,
+            "Average_Precision": 0.722309145361874
+        },
+        {
+            "Detector": "Answer Disagreement",
+            "AUROC": 0.6758552631578948,
+            "Average_Precision": 0.6956742422411134
+        },
+        {
+            "Detector": "SelfCheck NLI",
+            "AUROC": 0.8621052631578947,
+            "Average_Precision": 0.8720781207012639
+        }
+    ],
+    "paired_bootstrap_differences": [
+        {
+            "Comparison": "SelfCheck NLI - Semantic Entropy",
+            "Metric": "AUROC",
+            "Mean_Bootstrap_Difference": 0.17120983373009463,
+            "Lower_95_CI": 0.10258337669763984,
+            "Upper_95_CI": 0.24438457683128245,
+            "Bootstrap_Replicates": 5000
+        },
+        {
+            "Comparison": "SelfCheck NLI - Semantic Entropy",
+            "Metric": "AP",
+            "Mean_Bootstrap_Difference": 0.14864997169920902,
+            "Lower_95_CI": 0.06364348314839745,
+            "Upper_95_CI": 0.23363992140822384,
+            "Bootstrap_Replicates": 5000
+        },
+        {
+            "Comparison": "SelfCheck NLI - Answer Disagreement",
+            "Metric": "AUROC",
+            "Mean_Bootstrap_Difference": 0.18600082561044365,
+            "Lower_95_CI": 0.11379530393750308,
+            "Upper_95_CI": 0.2611029068100447,
+            "Bootstrap_Replicates": 5000
+        },
+        {
+            "Comparison": "SelfCheck NLI - Answer Disagreement",
+            "Metric": "AP",
+            "Mean_Bootstrap_Difference": 0.17542701450498457,
+            "Lower_95_CI": 0.08830270195186543,
+            "Upper_95_CI": 0.259432990942995,
+            "Bootstrap_Replicates": 5000
+        },
+        {
+            "Comparison": "Semantic Entropy - Answer Disagreement",
+            "Metric": "AUROC",
+            "Mean_Bootstrap_Difference": 0.01479099188034902,
+            "Lower_95_CI": -0.0036717942867675823,
+            "Upper_95_CI": 0.033427207895447036,
+            "Bootstrap_Replicates": 5000
+        },
+        {
+            "Comparison": "Semantic Entropy - Answer Disagreement",
+            "Metric": "AP",
+            "Mean_Bootstrap_Difference": 0.02677704280577557,
+            "Lower_95_CI": 0.0034808561110742237,
+            "Upper_95_CI": 0.05230484260411174,
+            "Bootstrap_Replicates": 5000
+        }
+    ]
+}
